@@ -16,3 +16,18 @@ def add_task(task: Task):
 
 def get_tasks():
     return tasks
+
+def complete_task(task_id: int):
+    for task in tasks:
+        if task.id == task_id:
+            task.completed = True
+            return task
+    return None
+
+
+def delete_task(task_id: int):
+    for task in tasks:
+        if task.id == task_id:
+            tasks.remove(task)
+            return True
+    return False
