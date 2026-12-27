@@ -24,10 +24,20 @@ def complete_task(task_id: int):
             return task
     return None
 
-
 def delete_task(task_id: int):
     for task in tasks:
         if task.id == task_id:
             tasks.remove(task)
             return True
     return False
+
+def update_task_deadline_priority(task_id: int, deadline: str, priority: int):
+    if priority < 1:
+        return None
+
+    for task in tasks:
+        if task.id == task_id:
+            task.deadline = deadline
+            task.priority = priority
+            return task
+    return None
